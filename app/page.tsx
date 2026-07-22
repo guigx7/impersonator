@@ -1,4 +1,4 @@
-import { AppLink } from "@/components/app-link";
+import { HomeActions } from "@/components/home-actions";
 import { Logo } from "@/components/logo";
 
 export default function HomePage() {
@@ -11,11 +11,7 @@ export default function HomePage() {
         <h1 id="home-title">Todo mundo sabe.<br /><em>Menos alguém.</em></h1>
         <p className="hero-copy">Descubra quem está improvisando antes que descubram você.</p>
       </section>
-      <nav className="home-actions" aria-label="Menu principal">
-        <AppLink href="/jogar" variant="primary">Começar partida <span aria-hidden="true">→</span></AppLink>
-        <AppLink href="/como-jogar">Como jogar <span aria-hidden="true">?</span></AppLink>
-        <AppLink href="/configuracoes" variant="ghost">Configurações <span aria-hidden="true">⚙</span></AppLink>
-      </nav>
+      <HomeActions />
       <p className="phone-note"><span aria-hidden="true">✦</span> Passe o celular. Cada papel é secreto.</p>
     </main>
   );

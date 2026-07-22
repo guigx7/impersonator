@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 
-const STORAGE_KEY = "impersonator:players";
+const STORAGE_KEY = "impersonator:players:v1";
 const MAX_PLAYERS = 20;
 const MAX_NAME_LENGTH = 24;
 

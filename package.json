@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "validate:words": "tsx scripts/validate-word-bank.ts",
+    "test": "tsx scripts/test-game-rules.ts"
   },
   "dependencies": {
     "next": "^16.2.11",
@@ -19,6 +21,7 @@
     "@types/react-dom": "19.1.2",
     "eslint": "9.27.0",
     "eslint-config-next": "^16.2.11",
-    "typescript": "5.8.3"
+    "typescript": "5.8.3",
+    "tsx": "4.19.4"
   }
 }

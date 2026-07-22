@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 
 const SETTINGS_KEY = "impersonator:settings:v1";
-const PLAYERS_KEY = "impersonator:players";
+const PLAYERS_KEY = "impersonator:players:v1";
 const CATEGORIES_KEY = "impersonator:categories:v1";
 
 type Settings = { impostors: number; rounds: number | "unlimited"; timer: number; randomOrder: boolean; finalGuess: boolean };

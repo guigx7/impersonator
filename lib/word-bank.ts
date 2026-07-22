@@ -20,5 +20,16 @@ export const categories: Category[] = [
     ["Paquera", "olhar", "easy"], ["Encontro", "nervosismo", "easy"], ["Beijo", "borboletas", "easy"], ["Crush", "notificação", "easy"], ["Cantada", "coragem", "easy"], ["Romance", "filme", "easy"], ["Namoro", "aliança", "easy"], ["Término", "saudade", "easy"], ["Ciúme", "suspeita", "easy"], ["Flertes", "sorriso", "medium"], ["Mensagem", "madrugada", "easy"], ["Emoji", "intenção", "easy"], ["Date", "perfil", "easy"], ["Jantar", "velas", "easy"], ["Buquê", "surpresa", "easy"], ["Perfume", "memória", "easy"], ["Olhar", "conexão", "easy"], ["Abraço", "conforto", "easy"], ["Carinho", "cuidado", "easy"], ["Saudade", "distância", "easy"], ["Segredo", "confiança", "easy"], ["Aliança", "compromisso", "easy"], ["Casamento", "festa", "easy"], ["Lua de mel", "viagem", "medium"], ["Sogra", "família", "easy"], ["Ex", "passado", "easy"], ["Amizade colorida", "dúvida", "medium"], ["Declaração", "coragem", "easy"], ["Música romântica", "letra", "medium"], ["Filme romântico", "pipoca", "easy"], ["Velas", "clima", "easy"], ["Chocolate", "presente", "easy"], ["Surpresa", "expectativa", "easy"], ["Constrangimento", "silêncio", "easy"], ["Vergonha", "bochecha", "easy"], ["Mentira", "desculpa", "easy"], ["Desculpa", "orgulho", "easy"], ["Indireta", "status", "medium"], ["Vácuo", "espera", "easy"], ["Bloqueio", "limite", "easy"], ["Selfie", "ângulo", "easy"], ["Espelho", "autoestima", "easy"], ["Dança", "proximidade", "easy"], ["Festa", "madrugada", "easy"], ["Karaokê", "coragem", "easy"], ["Fantasia", "carnaval", "easy"], ["Duplo sentido", "malícia", "medium"], ["Atração", "ímã", "medium"], ["Química", "faísca", "medium"], ["Desejo", "vontade", "easy"]], 18) }
 ];
 
+const editorialFixes = [
+  ["places", "Hotel", "reserva"],
+  ["places", "Nova York", "vertigem"],
+] as const;
+for (const [categoryId, word, hint] of editorialFixes) {
+  const entry = categories.find((category) => category.id === categoryId)?.entries.find((item) => item.word === word);
+  if (entry) entry.hint = hint;
+}
+const spicyChocolate = categories.find((category) => category.id === "spicy")?.entries.find((item) => item.word === "Chocolate");
+if (spicyChocolate) spicyChocolate.word = "Bombom";
+
 export const allWords = categories.flatMap((category) => category.entries);
 export const getCategory = (id: CategoryId) => categories.find((category) => category.id === id);
