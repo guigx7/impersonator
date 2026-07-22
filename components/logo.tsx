@@ -1,13 +1,13 @@
 export function Logo() {
   return (
     <div className="brand" aria-label="Impersonator">
-      <svg className="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-        <path d="M24 4 42 11v11c0 11.2-7.2 18.4-18 22C13.2 40.4 6 33.2 6 22V11L24 4Z" />
-        <path className="brand-cut" d="M15 20.5c2.2-4.1 5.2-6.2 9-6.2s6.8 2.1 9 6.2c-2.2 4.1-5.2 6.2-9 6.2s-6.8-2.1-9-6.2Z" />
-        <circle cx="19.5" cy="20.5" r="2" />
-        <circle cx="28.5" cy="20.5" r="2" />
+      <svg className="brand-mark" viewBox="0 0 52 52" aria-hidden="true">
+        <path d="M8 19 26 7l18 12v19c0 4-3 7-7 7H15c-4 0-7-3-7-7V19Z" />
+        <path className="brand-face" d="M15 25c6-8 16-8 22 0-6 9-16 9-22 0Z" />
+        <circle cx="21" cy="25" r="2.5" /><circle cx="31" cy="25" r="2.5" />
+        <path className="brand-smile" d="M21 34c3 2 7 2 10 0" />
       </svg>
-      <span>IMPERSONATOR</span>
+      <span>Impersonator</span>
     </div>
   );
 }

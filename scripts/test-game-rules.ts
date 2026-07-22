@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { categories, allWords } from "@/lib/word-bank";
 import { drawAvailableWord, hintIsValid, selectedWords } from "@/lib/words";
+import { characters, normalizeCharacterIds } from "@/lib/characters";
 
 assert.equal(categories.length, 6);
 assert.equal(allWords.length, 300);
@@ -17,4 +18,9 @@ if (first.status === "ready") {
 }
 assert.equal(selectedWords(["animals"], ids).length, 0);
 assert.equal(drawAvailableWord(["animals"], categories[0].entries.map((entry) => entry.id)).status, "exhausted");
-console.log("Regras críticas aprovadas: banco, dicas, repetição e esgotamento.");
+const assignedCharacters = normalizeCharacterIds(20, []);
+assert.equal(characters.length, 20);
+assert.equal(assignedCharacters.length, 20);
+assert.equal(new Set(assignedCharacters).size, 20);
+assert.deepEqual(normalizeCharacterIds(3, assignedCharacters), assignedCharacters.slice(0, 3));
+console.log("Regras críticas aprovadas: banco, dicas, repetição, esgotamento e personagens.");
