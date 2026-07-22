@@ -17,6 +17,7 @@ Refazer integralmente a apresentação do Impersonator para parecer um jogo mobi
 
 - Biblioteca de personagens SVG originais com cores, olhos e acessórios diferentes.
 - Um personagem único é sorteado automaticamente para cada jogador.
+- O personagem sorteado aparece no formulário antes de o nome ser adicionado.
 - O cadastro oferece uma ação para trocar o personagem.
 - O personagem acompanha o jogador no cadastro, revelação, ordem de pistas, votação, resultado e placar.
 - Listas antigas de nomes são migradas automaticamente para a estrutura `{ nome, personagem }`.
@@ -53,6 +54,17 @@ Refazer integralmente a apresentação do Impersonator para parecer um jogo mobi
 - Erros aparecem em cards claros, textuais e de alto contraste.
 - A cor nunca é o único indicador de estado.
 - O fluxo continua mobile-first, sem overflow horizontal, com áreas de toque de pelo menos 44 px.
+
+## Regras atualizadas
+
+- A categoria Apimentado é removida; o catálogo passa a ter cinco categorias e 250 palavras.
+- A quantidade de rodadas é substituída por um tempo total de jogo configurável em minutos.
+- O relógio total começa após a última revelação e permanece ativo durante pistas e discussão.
+- Quando o relógio total termina, a partida avança automaticamente para votação.
+- O tempo de discussão continua sendo configurado separadamente.
+- A votação não registra contagem: o grupo decide presencialmente, seleciona exatamente um suspeito no aplicativo e confirma.
+- O suspeito selecionado fica visualmente destacado antes da confirmação.
+- Após resultado e placar, a partida termina sem iniciar outra rodada.
 
 ## Validação
 
