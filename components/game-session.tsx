@@ -11,7 +11,7 @@ const PLAYERS_KEY = "impersonator:players:v1";
 const CATEGORIES_KEY = "impersonator:categories:v1";
 const SETTINGS_KEY = "impersonator:settings:v1";
 
-type Phase = "passDevice" | "reveal" | "clueOrder" | "discussion" | "voting" | "tieBreak" | "impostorGuess" | "result" | "scoreboard";
+type Phase = "reveal" | "clueOrder" | "discussion" | "voting" | "tieBreak" | "impostorGuess" | "result" | "scoreboard";
 type Settings = { impostors: number; rounds: number | "unlimited"; timer: number; randomOrder: boolean; finalGuess: boolean };
 type Score = { points: number; commonWins: number; impostorWins: number; timesImpostor: number };
 type Session = { phase: Phase; players: string[]; categoryIds: string[]; settings: Settings; round: number; usedWordIds: string[]; entry: SecretEntry; impostors: number[]; revealIndex: number; clueOrder: number[]; clueIndex: number; timer: number; timerRunning: boolean; votes: Record<number, number>; selectedVote: number | null; tiedPlayers: number[]; eliminated: number | null; finalGuessCorrect: boolean | null; scores: Score[]; error?: string };
@@ -24,7 +24,7 @@ function createRound(base: Omit<Session, "phase" | "entry" | "impostors" | "reve
   const entry = drawn.entry;
   const impostors = shuffle(Array.from({ length: base.players.length }, (_, index) => index)).slice(0, base.settings.impostors).sort((a, b) => a - b);
   const clueOrder = base.settings.randomOrder ? shuffle(Array.from({ length: base.players.length }, (_, index) => index)) : Array.from({ length: base.players.length }, (_, index) => index);
-  return { ...base, phase: "passDevice", entry, impostors, revealIndex: 0, clueOrder, clueIndex: 0, timer: base.settings.timer, timerRunning: false, votes: {}, selectedVote: null, tiedPlayers: [], eliminated: null, finalGuessCorrect: null, usedWordIds: [...base.usedWordIds, entry.id] };
+  return { ...base, phase: "reveal", entry, impostors, revealIndex: 0, clueOrder, clueIndex: 0, timer: base.settings.timer, timerRunning: false, votes: {}, selectedVote: null, tiedPlayers: [], eliminated: null, finalGuessCorrect: null, usedWordIds: [...base.usedWordIds, entry.id] };
 }
 
 function getInitialSession() {
@@ -57,7 +57,7 @@ export function GameSession() {
     return () => window.clearInterval(timer);
   }, [discussionActive, discussionRunning, discussionTimer]);
 
-  const currentPlayer = session?.phase === "passDevice" || session?.phase === "reveal" ? session.players[session.revealIndex] : undefined;
+  const currentPlayer = session?.phase === "reveal" ? session.players[session.revealIndex] : undefined;
   const currentCluePlayer = session?.phase === "clueOrder" ? session.players[session.clueOrder[session.clueIndex]] : undefined;
   const category = session ? getCategory(session.entry.categoryId as never) : undefined;
   const isCurrentImpostor = session ? session.impostors.includes(session.revealIndex) : false;
@@ -67,7 +67,7 @@ export function GameSession() {
 
   function confirmReveal() {
     if (!session) return;
-    if (session.revealIndex < session.players.length - 1) update({ phase: "passDevice", revealIndex: session.revealIndex + 1 });
+    if (session.revealIndex < session.players.length - 1) update({ phase: "reveal", revealIndex: session.revealIndex + 1 });
     else update({ phase: "clueOrder", clueIndex: 0 });
   }
 
@@ -106,7 +106,6 @@ export function GameSession() {
   if (!loaded) return <div className="game-loading">Preparando a rodada…</div>;
   if (!session) return <div className="game-loading"><p>Não foi possível restaurar esta partida.</p><Link className="button button-primary" href="/jogar">Configurar jogadores</Link></div>;
 
-  if (session.phase === "passDevice") return <GameFrame session={session} category={category?.name} title={`Passe o celular para ${currentPlayer}`}><div className="pass-card"><span className="pass-icon" aria-hidden="true">◌</span><p>Todos os outros devem desviar o olhar.</p><button className="button button-primary" onClick={() => update({ phase: "reveal" })}>Estou com o celular <span>→</span></button></div></GameFrame>;
   if (session.phase === "reveal") return <GameFrame session={session} category={category?.name} title={currentPlayer ?? "Jogador"}><div className={`secret-card ${privateVisible ? "secret-open" : ""}`}>{privateVisible ? <><p className="eyebrow">SEU PAPEL</p><h2>{isCurrentImpostor ? "Você é o Impersonator" : "Você é jogador comum"}</h2>{isCurrentImpostor ? <><span className="role-badge role-impostor">IMPOSTOR</span><p className="secret-label">Sua dica</p><strong className="secret-word">{session.entry.hint}</strong><p>Use a dica e observe as pistas para se misturar.</p></> : <><span className="role-badge role-common">COMUM</span><p className="secret-label">A palavra secreta</p><strong className="secret-word">{session.entry.word}</strong><p>Pense em uma pista relacionada, mas não óbvia.</p></>}<button className="button button-secondary" onClick={() => setPrivateVisible(false)}>Esconder novamente</button></> : <><span className="lock-icon" aria-hidden="true">⌾</span><h2>Toque para revelar</h2><p>Ninguém mais deve olhar para a tela.</p><button className="button button-primary" onClick={() => setPrivateVisible(true)}>Revelar meu papel</button></>}</div><button className="button button-secondary reveal-confirm" disabled={!privateVisible} onClick={confirmReveal}>Entendi meu papel <span>→</span></button></GameFrame>;
   if (session.phase === "clueOrder") return <GameFrame session={session} category={category?.name} title="Hora das pistas"><div className="clue-card"><span className="clue-progress">{session.clueIndex + 1} de {session.players.length}</span><h2>{currentCluePlayer}, é sua vez</h2><p>Diga uma palavra relacionada sem tornar a resposta evidente.</p><button className="button button-primary" onClick={advanceClue}>{session.clueIndex === session.players.length - 1 ? "Começar discussão" : "Próximo jogador"} <span>→</span></button><button className="text-button" onClick={advanceClue}>Pular jogador</button></div></GameFrame>;
   if (session.phase === "discussion") return <Discussion session={session} category={category?.name} onStart={beginDiscussion} onPause={() => update({ timerRunning: false })} onReset={resetTimer} onVote={() => update({ phase: "voting", timerRunning: false })} />;
