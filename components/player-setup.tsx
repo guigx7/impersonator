@@ -5,7 +5,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Dices, Pencil, Plus, RefreshCw, Trash2, UserPlus } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { CharacterAvatar } from "@/components/character-avatar";
-import { normalizeCharacterIds, randomCharacterId } from "@/lib/characters";
+import { getCharacter, normalizeCharacterIds, randomCharacterId } from "@/lib/characters";
 
 const STORAGE_KEY = "impersonator:players:v1";
 const AVATARS_KEY = "impersonator:player-avatars:v1";
@@ -23,6 +23,7 @@ function comparisonName(name: string) {
 export function PlayerSetup() {
   const [players, setPlayers] = useState<string[]>([]);
   const [avatars, setAvatars] = useState<string[]>([]);
+  const [candidateAvatar, setCandidateAvatar] = useState("zuzu");
   const [name, setName] = useState("");
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [error, setError] = useState("");
@@ -38,9 +39,11 @@ export function PlayerSetup() {
             const restoredPlayers = parsed.filter((item): item is string => typeof item === "string").slice(0, MAX_PLAYERS);
             setPlayers(restoredPlayers);
             const savedAvatars = JSON.parse(window.localStorage.getItem(AVATARS_KEY) ?? "[]") as unknown;
-            setAvatars(normalizeCharacterIds(restoredPlayers.length, savedAvatars));
+            const restoredAvatars = normalizeCharacterIds(restoredPlayers.length, savedAvatars);
+            setAvatars(restoredAvatars);
+            setCandidateAvatar(randomCharacterId(restoredAvatars));
           }
-        }
+        } else setCandidateAvatar(randomCharacterId());
       } catch {
         window.localStorage.removeItem(STORAGE_KEY);
       } finally {
@@ -82,7 +85,10 @@ export function PlayerSetup() {
       if (isAdding) return current.length >= MAX_PLAYERS ? current : [...current, normalized];
       return current.map((player, index) => index === editingIndex ? normalized : player);
     });
-    if (isAdding && players.length < MAX_PLAYERS) setAvatars((current) => [...current, randomCharacterId(current)]);
+    if (isAdding && players.length < MAX_PLAYERS) {
+      setAvatars((current) => [...current, candidateAvatar]);
+      setCandidateAvatar(randomCharacterId([...avatars, candidateAvatar]));
+    }
     setName("");
     setEditingIndex(null);
     setError("");
@@ -147,6 +153,7 @@ export function PlayerSetup() {
       <div className="progress-row"><span className="step-pill">PASSO 1</span><span>1 de 3</span></div>
       <div className="setup-heading"><span className="heading-icon heading-icon-pink"><UserPlus size={24} strokeWidth={3} /></span><h1>Monte sua turma!</h1><p>Adicione de 3 a 20 jogadores. Cada pessoa ganha um personagem.</p></div>
       <form className="player-form" onSubmit={submitPlayer} noValidate>
+        <div className="candidate-character"><CharacterAvatar id={candidateAvatar} size="md" /><span><small>PERSONAGEM SORTEADO</small><strong>{getCharacter(candidateAvatar).name}</strong></span><button type="button" onClick={() => setCandidateAvatar(randomCharacterId([...avatars, candidateAvatar]))} aria-label="Sortear outro personagem"><Dices size={20} /><span>Trocar</span></button></div>
         <label htmlFor="player-name">Nome do jogador</label>
         <div className="input-row"><input id="player-name" value={name} onChange={(event) => { setName(event.target.value); if (error) setError(""); }} maxLength={MAX_NAME_LENGTH} placeholder="Digite um nome" autoComplete="off" aria-describedby={error ? "player-error" : undefined} /><button className="icon-button" type="submit" aria-label={editingIndex === null ? "Adicionar jogador" : "Salvar nome"}>{editingIndex === null ? <Plus size={24} strokeWidth={3.5} /> : "✓"}</button></div>
         <div className="form-tools"><button className="text-button" type="button" onClick={addQuickName} disabled={players.length >= MAX_PLAYERS}><Dices size={16} /> Gerar nome rápido</button>{editingIndex !== null && <button className="text-button" type="button" onClick={cancelEdit}>Cancelar edição</button>}</div>

@@ -19,6 +19,6 @@ for (const category of categories) {
   }
 }
 
-if (allWords.length < 300) errors.push(`Total insuficiente: ${allWords.length}`);
+if (allWords.length < 250) errors.push(`Total insuficiente: ${allWords.length}`);
 if (errors.length > 0) { console.error(errors.join("\n")); process.exit(1); }
 console.log(`Banco válido: ${categories.length} categorias, ${allWords.length} palavras, ${ids.size} IDs únicos.`);

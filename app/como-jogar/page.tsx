@@ -5,12 +5,12 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Eye, Lightbulb, MessageCircle, Set
 
 const steps = [
   [UserPlus, "Cadastre a turma", "Cada jogador ganha um personagem colorido."],
-  [Tags, "Escolha os temas", "Misture categorias para criar rodadas imprevisíveis."],
-  [Settings2, "Prepare a partida", "Defina impostores, rodadas e tempo de discussão."],
+  [Tags, "Escolha os temas", "Misture categorias para criar partidas imprevisíveis."],
+  [Settings2, "Prepare a partida", "Defina impostores, duração e tempo de discussão."],
   [Eye, "Revele em segredo", "Arraste a folha para cima e descubra seu papel."],
   [Lightbulb, "Dê uma pista", "Fale algo relacionado sem entregar a palavra."],
   [MessageCircle, "Debatam", "Observe as pistas e descubra quem está improvisando."],
-  [Vote, "Vote no suspeito", "A turma escolhe quem parece ser o Impersonator."],
+  [Vote, "Escolha o mais votado", "A turma vota pessoalmente e registra um único suspeito."],
   [CheckCircle2, "Veja o resultado", "Descubra quem enganou a turma e marque os pontos."],
 ] as const;
 

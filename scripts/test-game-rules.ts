@@ -3,8 +3,9 @@ import { categories, allWords } from "@/lib/word-bank";
 import { drawAvailableWord, hintIsValid, selectedWords } from "@/lib/words";
 import { characters, normalizeCharacterIds } from "@/lib/characters";
 
-assert.equal(categories.length, 6);
-assert.equal(allWords.length, 300);
+assert.equal(categories.length, 5);
+assert.equal(allWords.length, 250);
+assert.ok(categories.every((category) => String(category.id) !== "spicy"));
 assert.ok(categories.every((category) => category.entries.length >= 50));
 assert.ok(allWords.every(hintIsValid));
 
