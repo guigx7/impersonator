@@ -1,5 +1,7 @@
-import { ComingSoon } from "@/components/coming-soon";
+import Link from "next/link";
+import { Logo } from "@/components/logo";
+import { PlayerSetup } from "@/components/player-setup";
 
 export default function StartGamePage() {
-  return <ComingSoon title="Prepare a mesa" description="O cadastro de jogadores será o próximo passo para começar uma partida." />;
+  return <main className="page-shell setup-shell"><header className="topbar"><Link className="back-link" href="/" aria-label="Voltar para o início">←</Link><Logo /><span className="topbar-spacer" /></header><PlayerSetup /></main>;
 }
