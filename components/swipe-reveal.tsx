@@ -1,7 +1,7 @@
 "use client";
 
 import { animate, motion, PanInfo, useMotionValue, useTransform } from "motion/react";
-import { Check, ChevronUp, Eye, EyeOff, Lightbulb, Sparkles } from "lucide-react";
+import { Check, ChevronUp, Eye, EyeOff } from "lucide-react";
 import { CharacterAvatar } from "@/components/character-avatar";
 import { useState } from "react";
 
@@ -12,12 +12,13 @@ type SwipeRevealProps = {
   isImpostor: boolean;
   word: string;
   hint: string;
+  onPrepare?: () => void;
   onConfirm: () => void;
 };
 
 const OPEN_Y = -370;
 
-export function SwipeReveal({ playerName, avatarId, category, isImpostor, word, hint, onConfirm }: SwipeRevealProps) {
+export function SwipeReveal({ playerName, avatarId, category, isImpostor, word, hint, onPrepare, onConfirm }: SwipeRevealProps) {
   const y = useMotionValue(0);
   const contentOpacity = useTransform(y, [0, -150, OPEN_Y], [0, .35, 1]);
   const [opened, setOpened] = useState(false);
@@ -33,6 +34,7 @@ export function SwipeReveal({ playerName, avatarId, category, isImpostor, word, 
   }
 
   function finishReveal() {
+    onPrepare?.();
     setOpened(false);
     const closing = animate(y, 0, { duration: .28, ease: "easeInOut" });
     closing.then(() => onConfirm());
@@ -44,7 +46,7 @@ export function SwipeReveal({ playerName, avatarId, category, isImpostor, word, 
   }
 
   return (
-    <section className={`swipe-reveal-stage ${isImpostor ? "swipe-impostor" : "swipe-common"}`}>
+    <section className="swipe-reveal-stage">
       <motion.div className="reveal-player" initial={{ y: 22, opacity: 0, scale: .92 }} animate={{ y: 0, opacity: 1, scale: 1 }} transition={{ type: "spring", stiffness: 280, damping: 19 }}>
         <CharacterAvatar id={avatarId} size="hero" />
         <span className="player-turn-pill">SUA VEZ</span>
@@ -61,12 +63,10 @@ export function SwipeReveal({ playerName, avatarId, category, isImpostor, word, 
 
         <motion.div className="reveal-secret" style={{ opacity: contentOpacity }}>
           <div className="secret-confetti" aria-hidden="true"><span>✦</span><span>●</span><span>◆</span></div>
-          <span className={`role-sticker ${isImpostor ? "role-impostor" : "role-common"}`}>{isImpostor ? "IMPERSONATOR" : "TURMA"}</span>
-          <div className="secret-role-icon" aria-hidden="true">{isImpostor ? <EyeOff size={34} strokeWidth={2.7} /> : <Sparkles size={34} strokeWidth={2.7} />}</div>
           <h2>{isImpostor ? "Misture-se à turma!" : "Você sabe a palavra!"}</h2>
           <p className="secret-category">Tema: <strong>{category}</strong></p>
           <div className="secret-answer">
-            <span>{isImpostor ? <><Lightbulb size={17} /> SUA DICA</> : "PALAVRA SECRETA"}</span>
+            <span>{isImpostor ? "SUA DICA" : "PALAVRA SECRETA"}</span>
             <strong>{isImpostor ? hint : word}</strong>
           </div>
           <p className="secret-tip">{isImpostor ? "Use a dica e as pistas para improvisar." : "Pense em uma pista boa, mas não tão óbvia."}</p>
