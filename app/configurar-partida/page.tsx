@@ -1,4 +1,5 @@
-import { Logo } from "@/components/logo";
-import { GameSettings } from "@/components/game-settings";
+import { RulesScreen } from "@/components/setup/rules-screen";
 
-export default function ConfigureGamePage() { return <main className="page-shell setup-shell"><header className="topbar setup-topbar"><Logo /></header><GameSettings /></main>; }
+export default function Page() {
+  return <RulesScreen />;
+}

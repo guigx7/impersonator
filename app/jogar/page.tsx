@@ -1,6 +1,5 @@
-import { Logo } from "@/components/logo";
-import { PlayerSetup } from "@/components/player-setup";
+import { PlayersScreen } from "@/components/setup/players-screen";
 
-export default function StartGamePage() {
-  return <main className="page-shell setup-shell"><header className="topbar setup-topbar"><Logo /></header><PlayerSetup /></main>;
+export default function Page() {
+  return <PlayersScreen />;
 }

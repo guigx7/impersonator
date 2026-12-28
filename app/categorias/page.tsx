@@ -1,4 +1,5 @@
-import { Logo } from "@/components/logo";
-import { CategorySetup } from "@/components/category-setup";
+import { ThemesScreen } from "@/components/setup/themes-screen";
 
-export default function CategoriesPage() { return <main className="page-shell setup-shell"><header className="topbar setup-topbar"><Logo /></header><CategorySetup /></main>; }
+export default function Page() {
+  return <ThemesScreen />;
+}
