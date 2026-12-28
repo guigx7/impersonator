@@ -147,9 +147,9 @@ export function Toy({ actor, leaving, calm }: { actor: Actor; leaving: boolean; 
     >
       <group ref={squash}>
         <mesh geometry={shapes.body} material={skin} castShadow receiveShadow />
-        <mesh geometry={shapes.ball} material={ink} position={[0, 0.98, 0.56]} rotation={[-0.17, 0, 0]} scale={[0.53, 0.46, 0.17]} />
-        <mesh geometry={shapes.ball} material={vinyl("#fffaf2")} position={[0, 0.98, 0.61]} rotation={[-0.17, 0, 0]} scale={[0.46, 0.39, 0.165]} />
-        <group ref={eyes} position={[0, 1.05, 0.745]}>
+        <mesh geometry={shapes.visorFrame} material={ink} />
+        <mesh geometry={shapes.visor} material={vinyl("#fffaf2")} />
+        <group ref={eyes} position={[0, 1.05, 0.752]}>
           {[-1, 1].map((side) => (
             <group key={side} position={[side * 0.17, 0, 0]}>
               <mesh geometry={shapes.ball} material={ink} scale={curious && side > 0 ? [0.075, 0.095, 0.05] : [0.06, 0.08, 0.05]} />
@@ -158,12 +158,12 @@ export function Toy({ actor, leaving, calm }: { actor: Actor; leaving: boolean; 
           ))}
         </group>
         {[-1, 1].map((side) => (
-          <mesh key={side} geometry={shapes.ball} material={cheek} position={[side * 0.3, 0.9, 0.725]} rotation={[0, side * 0.4, 0]} scale={[0.065, 0.045, 0.02]} />
+          <mesh key={side} geometry={shapes.ball} material={cheek} position={[side * 0.3, 0.9, 0.735]} rotation={[0, side * 0.4, 0]} scale={[0.065, 0.045, 0.02]} />
         ))}
         <mesh
           geometry={shapes.smile}
           material={ink}
-          position={[0, 0.9, 0.785]}
+          position={[0, 0.9, 0.798]}
           rotation={[0, 0, Math.PI + (character.expression === "cheeky" ? 0.28 : 0)]}
           scale={actor.mood === "sad" ? [0.75, -0.6, 1] : [1, 0.85, 1]}
         />

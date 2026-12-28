@@ -28,6 +28,37 @@ const profile = new THREE.CatmullRomCurve3([
   [0.001, 0], [0.45, 0], [0.66, 0.05], [0.75, 0.2], [0.76, 0.42], [0.725, 0.8], [0.66, 1.18], [0.55, 1.5], [0.38, 1.75], [0.18, 1.88], [0.001, 1.91],
 ].map(([x, y]) => new THREE.Vector3(x, y, 0)), false, "centripetal");
 
+const silhouette = profile.getPoints(200);
+
+function bodyRadius(y: number) {
+  const next = silhouette.findIndex((point, index) => index > 0 && point.x > 0.5 && point.y >= y);
+  const above = silhouette[next];
+  const below = silhouette[next - 1];
+  return THREE.MathUtils.mapLinear(y, below.y, above.y, below.x, above.x);
+}
+
+const FACE_Y = 0.98;
+
+/** Placa oval que acompanha a curva do corpo, com a borda arredondada encostando nele. */
+function visor(width: number, height: number, thickness: number) {
+  const geometry = new THREE.RingGeometry(0.0001, 1, 64, 24);
+  const positions = geometry.attributes.position;
+  const wrap = bodyRadius(FACE_Y);
+  for (let index = 0; index < positions.count; index += 1) {
+    const u = positions.getX(index);
+    const v = positions.getY(index);
+    const edge = Math.min(1, Math.hypot(u, v));
+    // Mais anéis perto da borda, onde a placa faz a curva.
+    const spread = edge > 0 ? Math.sin(edge * Math.PI / 2) / edge : 1;
+    const y = FACE_Y + v * spread * height;
+    const angle = (u * spread * width) / wrap;
+    const radius = bodyRadius(y) - 0.012 + (thickness + 0.012) * Math.sqrt(Math.max(0, 1 - (edge * spread) ** 6));
+    positions.setXYZ(index, Math.sin(angle) * radius, y, Math.cos(angle) * radius);
+  }
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
 const starShape = (() => {
   const shape = new THREE.Shape();
   for (let point = 0; point < 10; point += 1) {
@@ -70,6 +101,8 @@ const puffy = (shape: THREE.Shape, depth: number, bevel: number) => {
 
 export const shapes = {
   body: new THREE.LatheGeometry(profile.getPoints(36).map((point) => new THREE.Vector2(Math.max(point.x, 0.0001), point.y)), 40),
+  visorFrame: visor(0.55, 0.46, 0.055),
+  visor: visor(0.47, 0.385, 0.085),
   ball: new THREE.SphereGeometry(1, 28, 20),
   smile: new THREE.TorusGeometry(0.1, 0.022, 8, 18, Math.PI),
   ring: new THREE.TorusGeometry(1, 0.13, 10, 32),
