@@ -1,3 +1,5 @@
-import { GameSession } from "@/components/game-session";
+import { GameScreen } from "@/components/game/game-screen";
 
-export default function GamePage() { return <GameSession />; }
+export default function Page() {
+  return <GameScreen />;
+}
