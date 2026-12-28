@@ -9,13 +9,13 @@ export function Accessory({ type, color }: { type: CharacterAccessory; color: st
       return (
         <group position={[0, 1.55, 0]} rotation={[-0.12, 0, 0]}>
           <mesh geometry={shapes.dome} material={paint} scale={[0.6, 0.46, 0.6]} castShadow />
-          <mesh geometry={shapes.cylinder} material={paint} position={[0, 0.03, 0.48]} scale={[0.42, 0.05, 0.42]} castShadow />
+          <mesh geometry={shapes.cylinder} material={paint} position={[0, 0.03, 0.56]} scale={[0.46, 0.05, 0.46]} castShadow />
           <mesh geometry={shapes.ball} material={paint} position={[0, 0.46, 0]} scale={0.07} />
         </group>
       );
     case "glasses":
       return (
-        <group position={[0, 1.12, 0.74]}>
+        <group position={[0, 1.07, 0.82]}>
           {[-0.2, 0.2].map((x) => <mesh key={x} geometry={shapes.ring} material={paint} position={[x, 0, 0]} scale={[0.155, 0.155, 0.2]} />)}
           <mesh geometry={shapes.ball} material={paint} scale={[0.07, 0.025, 0.03]} />
         </group>
@@ -93,7 +93,7 @@ export function Disguise() {
   const frame = gloss("#4a1f91");
   const lens = gloss(INK);
   return (
-    <group position={[0, 1.13, 0.76]}>
+    <group position={[0, 1.12, 0.82]}>
       {[-1, 1].map((side) => (
         <group key={side} position={[side * 0.27, 0.05, 0]} rotation={[0, side * 0.16, side * -0.05]}>
           <RoundedBox args={[0.47, 0.36, 0.1]} radius={0.05} smoothness={3} material={frame} castShadow />
@@ -102,7 +102,7 @@ export function Disguise() {
         </group>
       ))}
       <mesh geometry={shapes.ball} material={vinyl("#f4719a")} position={[0, -0.14, 0.09]} scale={[0.14, 0.2, 0.15]} castShadow />
-      <mesh geometry={shapes.moustache} material={vinyl(INK)} position={[0, -0.33, 0.07]} scale={0.62} />
+      <mesh geometry={shapes.moustache} material={vinyl(INK)} position={[0, -0.33, 0.1]} scale={0.62} />
     </group>
   );
 }

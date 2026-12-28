@@ -79,7 +79,7 @@ function Spotlight() {
       <group ref={beam} position={[0, 7, 0]}>
         <mesh position={[0, -3.5, 0]}>
           <cylinderGeometry args={[0.35, 1.9, 7, 48, 1, true]} />
-          <meshBasicMaterial color="#fff3c4" transparent opacity={0.13} side={THREE.DoubleSide} depthWrite={false} />
+          <meshBasicMaterial color="#fff3c4" transparent opacity={0.07} side={THREE.DoubleSide} depthWrite={false} />
         </mesh>
       </group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.004, 0]}>
@@ -131,7 +131,7 @@ function World({ calm }: { calm: boolean }) {
         <Lightformer form="rect" intensity={1} position={[6, 2, 2]} rotation={[0, -Math.PI / 2, 0]} scale={[4, 6, 1]} />
         <Lightformer form="rect" intensity={0.7} position={[0, 1, 8]} rotation={[0, Math.PI, 0]} scale={[12, 6, 1]} color="#ffeedd" />
       </Environment>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow raycast={() => null}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow visible={!card} raycast={() => null}>
         <planeGeometry args={[80, 80]} />
         <shadowMaterial color={INK} opacity={0.24} />
       </mesh>
@@ -149,7 +149,7 @@ export default function StageCanvas({ calm }: { calm: boolean }) {
   const [dpr, setDpr] = useState(1.75);
   return (
     <Canvas
-      shadows
+      shadows="percentage"
       dpr={[1, dpr]}
       camera={{ fov: FOV, position: [0, 1, 14] }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}

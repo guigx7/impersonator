@@ -15,7 +15,6 @@ export type Actor = {
   scale?: number;
   mood?: Mood;
   disguised?: boolean;
-  dimmed?: boolean;
   onPoke?: () => void;
 };
 

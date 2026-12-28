@@ -23,17 +23,27 @@ class StageBoundary extends Component<{ children: ReactNode }, { failed: boolean
   }
 }
 
-const REDUCED = "(prefers-reduced-motion: reduce)";
-function subscribeToMotion(notify: () => void) {
-  const query = window.matchMedia(REDUCED);
-  query.addEventListener("change", notify);
-  return () => query.removeEventListener("change", notify);
+function useMedia(media: string) {
+  return useSyncExternalStore(
+    (notify) => {
+      const query = window.matchMedia(media);
+      query.addEventListener("change", notify);
+      return () => query.removeEventListener("change", notify);
+    },
+    () => window.matchMedia(media).matches,
+    () => false,
+  );
 }
 
 export function useCalm() {
-  const preferred = useSyncExternalStore(subscribeToMotion, () => window.matchMedia(REDUCED).matches, () => false);
+  const preferred = useMedia("(prefers-reduced-motion: reduce)");
   const chosen = useTable((state) => state.prefs.calm);
   return preferred || chosen;
+}
+
+/** Celular em pé: o palco é mais alto do que largo. */
+export function useTall() {
+  return useMedia("(max-width: 859px) and (orientation: portrait)");
 }
 
 export function StageRoot({ children }: { children: ReactNode }) {
