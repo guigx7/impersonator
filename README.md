@@ -21,59 +21,52 @@ O projeto foi construído como uma aplicação web mobile-first, sem cadastro, b
 
 ## Funcionalidades
 
-- Cadastro de 3 a 20 jogadores.
-- 20 personagens visuais com distribuição e troca automática.
-- 5 categorias e 250 palavras validadas.
-- Seleção de um ou mais Impersonators conforme o tamanho da turma.
-- Revelação individual por gesto de arrastar, protegendo o papel de cada jogador.
-- Partida cronometrada com duração configurável entre 3 e 30 minutos.
-- Alarme de encerramento produzido com Web Audio API.
-- Encerramento antecipado da partida.
-- Votação presencial com registro de um único jogador.
-- Tentativa final opcional para o Impersonator descoberto.
-- Revelação opcional de todos os Impersonators no resultado.
-- Placar final com pontuação por jogador.
-- Recuperação da partida após recarregar a página.
-- Migração de sessões salvas por versões anteriores do fluxo.
-- Interface responsiva, animações e suporte a redução de movimento.
+- Palco 3D persistente em Three.js: os bonecos da turma andam de uma tela para outra.
+- 20 personagens, cada um com cor, acessório e expressão próprios.
+- Turma de 3 a 20 jogadores, com ordem ajustável por arraste ou teclado.
+- 5 temas e 250 palavras validadas.
+- Carta secreta que só mostra o conteúdo enquanto o jogador segura.
+- Conversa cronometrada de 3 a 30 minutos, com pausa, minuto extra, provocações e alarme.
+- Votação em voz alta ou secreta, com desempate.
+- Última chance opcional para o Impersonator adivinhar a palavra.
+- Várias rodadas com placar acumulado, sem repetir palavras.
+- Sons e vibração sintetizados no aparelho, com controle nas preferências.
+- Partida recuperada ao recarregar, inclusive as salvas por versões antigas.
+- Suporte a teclado, leitor de tela e redução de movimento; sem WebGL, o jogo segue em HTML.
 
 ## Fluxo de uma partida
 
-1. A turma cadastra os jogadores e seus personagens.
-2. Uma ou mais categorias são selecionadas.
-3. Quantidade de Impersonators, duração e regras opcionais são configuradas.
-4. Cada jogador revela seu papel individualmente.
-5. O cronômetro inicia e a conversa acontece livremente.
-6. Ao final do tempo, um alarme toca por três segundos.
-7. A turma vota presencialmente e registra o jogador mais votado.
-8. Se habilitada, a tentativa final permite ao Impersonator adivinhar a palavra.
-9. O resultado e o placar são apresentados.
+1. A turma entra na ordem em que o celular vai passar.
+2. Temas, quantidade de Impersonators, tempo e tipo de votação são definidos.
+3. Cada jogador segura a carta para ver a palavra ou a dica e passa o celular.
+4. A conversa corre até o tempo acabar ou alguém pedir a votação.
+5. A turma acusa alguém, em voz alta ou por voto secreto.
+6. Se pegarem o Impersonator, ele ainda pode adivinhar a palavra.
+7. O placar soma os pontos e a próxima rodada começa com a mesma turma.
+
+### Pontuação
+
+| Situação | Pontos |
+| --- | --- |
+| A turma pega um Impersonator | 1 para cada jogador comum |
+| O Impersonator escapa ou adivinha a palavra | 2 para cada Impersonator |
+| Voto secreto certeiro de um jogador comum | 1 extra, mesmo se a turma perder |
 
 ## Arquitetura
 
-O projeto usa o **Next.js App Router**. As rotas são pré-renderizadas, enquanto os fluxos interativos são isolados em Client Components.
-
 ```mermaid
 flowchart TD
-    A[Rotas do App Router] --> B[Componentes de configuração]
-    A --> C[Sessão da partida]
-    B --> D[(localStorage)]
-    C --> D
-    C --> E[Banco de palavras tipado]
-    C --> F[Web Audio API]
-    C --> G[Motion]
-    E --> H[Seleção e sorteio]
+    A[Telas do App Router] -->|descrevem a cena| B[store/stage]
+    B --> C[Palco 3D único no layout]
+    A -->|ações| D[store/table]
+    D --> E[lib/game: motor puro]
+    D --> F[(localStorage)]
 ```
 
-### Decisões técnicas
-
-- **Estado local:** a sessão é representada por uma máquina de fases explícitas: revelação, partida, tempo encerrado, votação, tentativa final, resultado e placar.
-- **Persistência:** jogadores, avatares, categorias, configurações e sessão são serializados em `localStorage`.
-- **Compatibilidade:** sessões antigas são normalizadas ao serem restauradas para evitar quebra após mudanças no fluxo.
-- **Domínio tipado:** categorias, palavras, dicas, dificuldade e personagens possuem tipos dedicados em TypeScript.
-- **Sorteio:** a seleção de palavras, personagens e Impersonators usa `crypto.getRandomValues` quando disponível, com fallback compatível.
-- **Áudio:** o alarme é sintetizado no navegador com oscilador e controle de ganho, sem arquivo de áudio adicional.
-- **Animação:** Motion controla transições, gestos, entrada de elementos e feedback visual.
+- **Um palco só:** o canvas vive no layout. Cada tela publica uma cena (bonecos, enquadramento, cor) e a câmera se ajusta ao espaço que a tela reservou.
+- **Motor puro:** `lib/game.ts` recebe uma sessão e devolve outra, sem React nem relógio próprio, e é coberto por testes.
+- **Relógio por horário final:** o tempo não atrasa com a tela apagada ou a aba em segundo plano.
+- **Sem downloads em jogo:** modelos, luzes, texturas e sons são gerados em código; fontes e retratos ficam no projeto.
 - **Privacidade:** não há autenticação, banco remoto, analytics ou envio dos nomes dos jogadores para um servidor.
 
 ## Tecnologias
@@ -83,7 +76,9 @@ flowchart TD
 | [Next.js](https://nextjs.org/) | App Router, build, otimização e renderização |
 | [React](https://react.dev/) | Componentes e gerenciamento de estado |
 | [TypeScript](https://www.typescriptlang.org/) | Tipagem estática e contratos do domínio |
-| [Motion](https://motion.dev/) | Gestos e animações |
+| [Three.js](https://threejs.org/) e [React Three Fiber](https://r3f.docs.pmnd.rs/) | Palco 3D |
+| [Zustand](https://zustand.docs.pmnd.rs/) | Estado da mesa e da cena |
+| [Motion](https://motion.dev/) | Transições e gestos da interface |
 | [Lucide](https://lucide.dev/) | Ícones da interface |
 | Web Audio API | Síntese do alarme da partida |
 | Web Storage API | Persistência local do jogo |
@@ -94,9 +89,9 @@ flowchart TD
 impersonator/
 ├── app/            # Rotas, layout global e estilos
 ├── components/     # Interface, configuração e fluxo da partida
-├── hooks/          # Integrações reutilizáveis com APIs do navegador
-├── lib/            # Regras, personagens, sorteio e banco de palavras
-├── public/         # Logo e favicon
+├── lib/            # Motor da partida, formações, sons e banco de palavras
+├── public/         # Logo, favicon e retratos dos personagens
+├── store/          # Estado da mesa e da cena 3D
 ├── scripts/        # Testes de domínio e validação editorial
 └── docs/           # Especificações de produto e interface
 ```
@@ -111,7 +106,7 @@ impersonator/
 | `/configurar-partida` | Regras e duração |
 | `/partida` | Revelação, cronômetro, votação e resultado |
 | `/como-jogar` | Instruções |
-| `/configuracoes` | Tela reservada para futuras preferências |
+| `/configuracoes` | Sons, vibração, movimento e dados salvos |
 
 ## Como executar
 
@@ -168,6 +163,7 @@ Os scripts do projeto verificam:
 - esgotamento e não repetição do sorteio;
 - remoção de categorias descontinuadas;
 - quantidade e distribuição dos personagens;
+- relógio, votação, desempate, pontuação, rodadas e restauração da partida;
 - conformidade de tipos, lint e build de produção.
 
 Para executar a validação completa:
@@ -197,7 +193,6 @@ Como todo o estado funcional fica no navegador, não é necessário provisionar 
 - Modo instalável com suporte a PWA.
 - Pacotes personalizados de palavras.
 - Exportação e importação de configurações.
-- Opções adicionais de acessibilidade e controle de áudio.
 
 ## Contribuições
 
