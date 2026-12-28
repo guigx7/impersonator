@@ -9,7 +9,7 @@ const body = localFont({ src: "./fonts/figtree.woff2", weight: "300 900", variab
 export const metadata: Metadata = {
   title: "Impersonator: todo mundo sabe, menos alguém",
   description: "Um jogo presencial de dedução social para jogar com a turma em um só celular.",
-  icons: { icon: [{ url: "/favicon.png", type: "image/png" }], shortcut: "/favicon.png", apple: "/favicon.png" },
+  icons: { icon: [{ url: "/icon.png", type: "image/png", sizes: "256x256" }], shortcut: "/icon.png", apple: "/favicon.png" },
 };
 
 export const viewport: Viewport = {
