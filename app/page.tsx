@@ -1,18 +1,5 @@
-import { HomeActions } from "@/components/home-actions";
-import { HeroCharacters } from "@/components/hero-characters";
-import { Logo } from "@/components/logo";
-import { Settings } from "lucide-react";
+import { HomeScreen } from "@/components/home-screen";
 
-export default function HomePage() {
-  return (
-    <main className="page-shell home-shell">
-      <header className="topbar"><Logo /><a className="topbar-icon icon-control" href="/configuracoes" aria-label="Configurações"><Settings size={20} strokeWidth={3} /></a></header>
-      <section className="hero" aria-labelledby="home-title">
-        <HeroCharacters />
-        <h1 id="home-title">Todo mundo sabe.<br /><em>Menos alguém.</em></h1>
-      </section>
-      <HomeActions />
-      <p className="phone-note"><span aria-hidden="true">✦</span> Um celular. Muitos suspeitos.</p>
-    </main>
-  );
+export default function Page() {
+  return <HomeScreen />;
 }

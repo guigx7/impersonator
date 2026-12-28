@@ -1,5 +1,5 @@
-import { ComingSoon } from "@/components/coming-soon";
+import { PrefsScreen } from "@/components/prefs-screen";
 
-export default function SettingsPage() {
-  return <ComingSoon title="Configurações" description="As preferências da partida estarão disponíveis na próxima etapa." />;
+export default function Page() {
+  return <PrefsScreen />;
 }
